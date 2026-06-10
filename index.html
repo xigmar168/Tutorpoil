@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUTOR P'OIL - ระบบบันทึกรายงานการสอน</title>
+    <meta name="description" content="ระบบบันทึกรายงานการสอนของครู สถาบัน TUTOR P'OIL สำหรับครู Online และ Onsite">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="page active">
+        <div class="landing-container login-container">
+            <div class="logo-area">
+                <img src="logo.png" alt="TUTOR P'OIL Logo" class="custom-main-logo">
+                <h1 class="brand-title">TUTOR P'OIL</h1>
+                <p class="brand-subtitle">กรุณาเข้าสู่ระบบ</p>
+            </div>
+            <div class="login-box">
+                <div class="filter-group">
+                    <label class="field-label">รหัสผ่าน</label>
+                    <input type="password" id="login-password" placeholder="ใส่รหัสผ่าน..." onkeypress="if(event.key === 'Enter') checkPassword()">
+                </div>
+                <button type="button" class="search-btn" id="btn-login" onclick="checkPassword()" style="margin-top: 16px;">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>เข้าสู่ระบบ</span>
+                </button>
+            </div>
+        </div>
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+    </div>
+
+    <!-- Landing / Mode Selection -->
+    <div id="landing-page" class="page">
+        <div class="landing-container">
+            <div class="logo-area">
+                <img src="logo.png" alt="TUTOR P'OIL Logo" class="custom-main-logo">
+                <h1 class="brand-title">TUTOR P'OIL</h1>
+                <p class="brand-subtitle">ระบบครูติวเตอร์พี่ออย</p>
+            </div>
+            <div class="mode-cards">
+                <div class="mode-card onsite-card" onclick="selectMode('onsite')" id="btn-onsite">
+                    <div class="mode-card-glow"></div>
+                    <div class="mode-icon">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <h2>Onsite</h2>
+                    <p>บันทึกชั่วโมงการสอนที่สถาบัน</p>
+                    <div class="mode-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+                <div class="mode-card online-card" onclick="selectMode('online')" id="btn-online">
+                    <div class="mode-card-glow"></div>
+                    <div class="mode-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h2>Online</h2>
+                    <p>บันทึกชั่วโมงการสอนออนไลน์</p>
+                    <div class="mode-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Quick Links Section -->
+            <div class="quick-links-section">
+                <div class="quick-links-grid">
+                    <a href="https://docs.google.com/spreadsheets/d/1--9RxwdqaePgv-FthqbaLaksyyns51gee2Mq7tVpEU8/edit" target="_blank" rel="noopener noreferrer" class="quick-link-card" id="link-student-onsite">
+                        <div class="quick-link-icon onsite-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="quick-link-info">
+                            <span class="quick-link-label">นักเรียน On-site</span>
+                            <span class="quick-link-sub">Google Sheets</span>
+                        </div>
+                        <div class="quick-link-arrow"><i class="fas fa-external-link-alt"></i></div>
+                    </a>
+                    <a href="https://docs.google.com/spreadsheets/d/10KWQbeR8y6qKogoG9JPYcONNw-KA8Rbl8Qg1sJrHxlg/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer" class="quick-link-card" id="link-student-online">
+                        <div class="quick-link-icon online-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="quick-link-info">
+                            <span class="quick-link-label">นักเรียน On-line</span>
+                            <span class="quick-link-sub">Google Sheets</span>
+                        </div>
+                        <div class="quick-link-arrow"><i class="fas fa-external-link-alt"></i></div>
+                    </a>
+                    <a href="https://docs.google.com/spreadsheets/d/1fBQWJJJDlErQHivgchx6e77LDEvtocGH9nnlWiVDdvU/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer" class="quick-link-card" id="link-schedule-onsite">
+                        <div class="quick-link-icon onsite-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="quick-link-info">
+                            <span class="quick-link-label">ตารางสอน On-site</span>
+                            <span class="quick-link-sub">Google Sheets</span>
+                        </div>
+                        <div class="quick-link-arrow"><i class="fas fa-external-link-alt"></i></div>
+                    </a>
+                    <a href="https://docs.google.com/spreadsheets/d/14Q7njuLIGlOCHLARavr13DyDDR08jM1Apdl3p_eNPAQ/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer" class="quick-link-card" id="link-schedule-online">
+                        <div class="quick-link-icon online-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="quick-link-info">
+                            <span class="quick-link-label">ตารางสอน On-line</span>
+                            <span class="quick-link-sub">Google Sheets</span>
+                        </div>
+                        <div class="quick-link-arrow"><i class="fas fa-external-link-alt"></i></div>
+                    </a>
+                    <a href="https://drive.google.com/drive/folders/1No11pNaIKHTi0Nlmvg42Keux2IlWihx2" target="_blank" rel="noopener noreferrer" class="quick-link-card quick-link-card-wide" id="link-job-details">
+                        <div class="quick-link-icon drive-icon">
+                            <i class="fas fa-folder-open"></i>
+                        </div>
+                        <div class="quick-link-info">
+                            <span class="quick-link-label">รายละเอียดงาน</span>
+                            <span class="quick-link-sub">Google Drive</span>
+                        </div>
+                        <div class="quick-link-arrow"><i class="fas fa-external-link-alt"></i></div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Attendance Check Cards -->
+            <div class="attendance-cards-section">
+                <div class="attendance-cards-grid">
+                    <div class="mode-card attendance-card attendance-onsite-card" onclick="openAttendancePage('onsite')" id="btn-attendance-onsite">
+                        <div class="mode-card-glow"></div>
+                        <div class="mode-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h2>เช็คชื่อนักเรียน On-site</h2>
+                        <p>ค้นหาข้อมูลการเรียนที่สถาบัน</p>
+                        <div class="mode-arrow">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                    <div class="mode-card attendance-card attendance-online-card" onclick="openAttendancePage('online')" id="btn-attendance-online">
+                        <div class="mode-card-glow"></div>
+                        <div class="mode-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h2>เช็คชื่อนักเรียน On-line</h2>
+                        <p>ค้นหาข้อมูลการเรียนออนไลน์</p>
+                        <div class="mode-arrow">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+    </div>
+
+    <!-- Form Page -->
+    <div id="form-page" class="page">
+        <div class="form-container">
+            <!-- Header -->
+            <header class="form-header">
+                <button class="back-btn" onclick="goBack()" id="btn-back">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="header-info">
+                    <div class="header-badge" id="mode-badge">
+                        <i class="fas fa-laptop"></i>
+                        <span>Online</span>
+                    </div>
+                    <h1>บันทึกชั่วโมงการสอน</h1>
+                </div>
+                <div class="header-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+            </header>
+
+            <!-- Form Content -->
+            <form id="teaching-form" onsubmit="return false;">
+                <!-- Section: Teacher -->
+                <section class="form-section" id="section-teacher">
+                    <div class="section-header">
+                        <div class="section-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <h2>ครูผู้สอน</h2>
+                    </div>
+                    <div class="section-body">
+                        <div class="select-wrapper">
+                            <select id="teacher-select" required>
+                                <option value="">-- เลือกครูผู้สอน --</option>
+                            </select>
+                            <div class="select-arrow"><i class="fas fa-chevron-down"></i></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section: Date/Time -->
+                <section class="form-section" id="section-datetime">
+                    <div class="section-header">
+                        <div class="section-icon"><i class="fas fa-calendar-alt"></i></div>
+                        <h2>วันที่และเวลา</h2>
+                    </div>
+                    <div class="section-body">
+                        <div class="datetime-display" id="datetime-display">
+                            <div class="date-part">
+                                <i class="fas fa-calendar-day"></i>
+                                <input type="date" id="input-date" required>
+                            </div>
+                            <div class="time-part">
+                                <i class="fas fa-clock"></i>
+                                <div class="time-selects">
+                                    <select id="input-hour" required>
+                                        <option value="" disabled>ชม.</option>
+                                    </select>
+                                    <span class="time-colon">:</span>
+                                    <select id="input-minute" required>
+                                        <option value="" disabled>นาที</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section: Student Count -->
+                <section class="form-section" id="section-students">
+                    <div class="section-header">
+                        <div class="section-icon"><i class="fas fa-users"></i></div>
+                        <h2>จำนวนนักเรียน</h2>
+                    </div>
+                    <div class="section-body">
+                        <div class="pill-group" id="student-count-group">
+                            <button type="button" class="pill-btn student-pill" data-value="1" onclick="selectStudentCount(1)">
+                                <span class="pill-emoji">👤</span> 1
+                            </button>
+                            <button type="button" class="pill-btn student-pill" data-value="2" onclick="selectStudentCount(2)">
+                                <span class="pill-emoji">👥</span> 2
+                            </button>
+                            <button type="button" class="pill-btn student-pill" data-value="3" onclick="selectStudentCount(3)">
+                                <span class="pill-emoji">👨‍👩‍👧</span> 3
+                            </button>
+                            <button type="button" class="pill-btn student-pill" data-value="4" onclick="selectStudentCount(4)">
+                                <span class="pill-emoji">👨‍👩‍👧‍👦</span> 4
+                            </button>
+                            <button type="button" class="pill-btn student-pill" data-value="5" onclick="selectStudentCount(5)">
+                                <span class="pill-emoji">🏫</span> 5
+                            </button>
+                            <button type="button" class="pill-btn student-pill" data-value="6" onclick="selectStudentCount(6)">
+                                <span class="pill-emoji">🎓</span> 6
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section: Teaching Hours -->
+                <section class="form-section" id="section-hours">
+                    <div class="section-header">
+                        <div class="section-icon"><i class="fas fa-hourglass-half"></i></div>
+                        <h2>จำนวนชั่วโมงการสอน</h2>
+                    </div>
+                    <div class="section-body">
+                        <div class="pill-group" id="hours-group">
+                            <button type="button" class="pill-btn hour-pill" data-value="1" onclick="selectHours(1)">
+                                <span class="pill-emoji">⏱️</span> 1 ชม.
+                            </button>
+                            <button type="button" class="pill-btn hour-pill" data-value="1.5" onclick="selectHours(1.5)">
+                                <span class="pill-emoji">⏳</span> 1.5 ชม.
+                            </button>
+                            <button type="button" class="pill-btn hour-pill" data-value="2" onclick="selectHours(2)">
+                                <span class="pill-emoji">🕐</span> 2 ชม.
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section: Student Reports -->
+                <section class="form-section" id="section-reports" style="display:none;">
+                    <div class="section-header">
+                        <div class="section-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h2>รายงานผลการเรียน</h2>
+                    </div>
+                    <div class="section-body">
+                        <div class="fee-summary" id="fee-summary" style="display:none;">
+                            <div class="fee-icon"><i class="fas fa-coins"></i></div>
+                            <div class="fee-info">
+                                <span class="fee-label">ค่าสอนรวม</span>
+                                <span class="fee-total" id="fee-total">0 บาท</span>
+                            </div>
+                        </div>
+                        <div id="student-reports-container">
+                            <!-- Student report rows will be generated dynamically -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Submit Button -->
+                <div class="submit-area" id="submit-area" style="display:none;">
+                    <button type="button" class="submit-btn" id="btn-submit" onclick="submitForm()">
+                        <span class="submit-btn-content">
+                            <i class="fas fa-save"></i>
+                            <span>บันทึกข้อมูล</span>
+                        </span>
+                        <div class="submit-btn-shimmer"></div>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Attendance Check Page -->
+    <div id="attendance-page" class="page">
+        <div class="form-container">
+            <!-- Header -->
+            <header class="form-header">
+                <button class="back-btn" onclick="goBackFromAttendance()" id="btn-back-attendance">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="header-info">
+                    <div class="header-badge attendance-badge">
+                        <i class="fas fa-clipboard-check"></i>
+                        <span>On-site</span>
+                    </div>
+                    <h1>เช็คชื่อนักเรียน On-site</h1>
+                </div>
+                <div class="header-logo attendance-logo">
+                    <i class="fas fa-search"></i>
+                </div>
+            </header>
+
+            <!-- Search Filters -->
+            <section class="form-section" id="section-attendance-filters">
+                <div class="section-header">
+                    <div class="section-icon attendance-icon"><i class="fas fa-filter"></i></div>
+                    <h2>ค้นหาข้อมูล</h2>
+                </div>
+                <div class="section-body">
+                    <div class="attendance-filters">
+                        <!-- Column 1: ช่วงชั้น -->
+                        <div class="filter-group">
+                            <label class="field-label">ช่วงชั้น</label>
+                            <div class="select-mini-wrapper">
+                                <select id="att-grade" onchange="onAttGradeChange()">
+                                    <option value="">-- เลือกช่วงชั้น --</option>
+                                    <option value="ป.4">ป.4</option>
+                                    <option value="ป.5">ป.5</option>
+                                    <option value="ป.6">ป.6</option>
+                                    <option value="ม.1">ม.1</option>
+                                    <option value="ม.2">ม.2</option>
+                                    <option value="ม.3">ม.3</option>
+                                    <option value="ม.4">ม.4</option>
+                                    <option value="ม.5">ม.5</option>
+                                    <option value="ม.6">ม.6</option>
+                                </select>
+                                <div class="select-arrow-mini"><i class="fas fa-chevron-down"></i></div>
+                            </div>
+                        </div>
+                        <!-- Column 2: ชื่อนักเรียน -->
+                        <div class="filter-group">
+                            <label class="field-label">ชื่อนักเรียน</label>
+                            <div class="select-mini-wrapper">
+                                <select id="att-student" disabled>
+                                    <option value="">-- เลือกช่วงชั้นก่อน --</option>
+                                </select>
+                                <div class="select-arrow-mini"><i class="fas fa-chevron-down"></i></div>
+                            </div>
+                        </div>
+                        <!-- Column 3: ช่วงเวลา -->
+                        <div class="filter-group">
+                            <label class="field-label">เดือนเริ่มต้น</label>
+                            <input type="month" id="att-month-start" class="month-input">
+                        </div>
+                        <div class="filter-group">
+                            <label class="field-label">เดือนสิ้นสุด</label>
+                            <input type="month" id="att-month-end" class="month-input">
+                        </div>
+                        <!-- Column 4: วิชา -->
+                        <div class="filter-group">
+                            <label class="field-label">วิชา (ไม่บังคับ)</label>
+                            <div class="select-mini-wrapper">
+                                <select id="att-subject">
+                                    <option value="">-- ทุกวิชา --</option>
+                                </select>
+                                <div class="select-arrow-mini"><i class="fas fa-chevron-down"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Search Button -->
+                    <button type="button" class="search-btn" id="btn-search-attendance" onclick="searchAttendance()">
+                        <i class="fas fa-search"></i>
+                        <span>ค้นหา</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results -->
+            <section class="form-section" id="section-attendance-results" style="display:none;">
+                <div class="section-header">
+                    <div class="section-icon attendance-icon"><i class="fas fa-table"></i></div>
+                    <h2>ผลการค้นหา</h2>
+                    <span class="result-count" id="result-count"></span>
+                </div>
+                <div class="section-body">
+                    <div class="results-table-wrapper">
+                        <table class="results-table" id="results-table">
+                            <thead>
+                                <tr>
+                                    <th>ชื่อครู</th>
+                                    <th>วันที่และเวลา</th>
+                                    <th>จำนวนชั่วโมง</th>
+                                    <th>ชื่อวิชา</th>
+                                    <th>ช่วงชั้น</th>
+                                    <th>ชื่อนักเรียน</th>
+                                </tr>
+                            </thead>
+                            <tbody id="results-tbody">
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="no-results" id="no-results" style="display:none;">
+                        <i class="fas fa-inbox"></i>
+                        <p>ไม่พบข้อมูลตามเงื่อนไขที่เลือก</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Attendance Check Online Page -->
+    <div id="attendance-online-page" class="page">
+        <div class="form-container">
+            <header class="form-header">
+                <button class="back-btn" onclick="goBackFromAttendance()" id="btn-back-attendance-online">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="header-info">
+                    <div class="header-badge attendance-online-badge">
+                        <i class="fas fa-clipboard-check"></i>
+                        <span>On-line</span>
+                    </div>
+                    <h1>เช็คชื่อนักเรียน On-line</h1>
+                </div>
+                <div class="header-logo attendance-online-logo">
+                    <i class="fas fa-search"></i>
+                </div>
+            </header>
+
+            <section class="form-section" id="section-att-online-filters">
+                <div class="section-header">
+                    <div class="section-icon attendance-online-icon"><i class="fas fa-filter"></i></div>
+                    <h2>ค้นหาข้อมูล</h2>
+                </div>
+                <div class="section-body">
+                    <div class="attendance-filters">
+                        <div class="filter-group">
+                            <label class="field-label">ช่วงชั้น</label>
+                            <div class="select-mini-wrapper">
+                                <select id="att-ol-grade" onchange="onAttOlGradeChange()">
+                                    <option value="">-- เลือกช่วงชั้น --</option>
+                                    <option value="ป.4">ป.4</option>
+                                    <option value="ป.5">ป.5</option>
+                                    <option value="ป.6">ป.6</option>
+                                    <option value="ม.1">ม.1</option>
+                                    <option value="ม.2">ม.2</option>
+                                    <option value="ม.3">ม.3</option>
+                                    <option value="ม.4">ม.4</option>
+                                    <option value="ม.5">ม.5</option>
+                                    <option value="ม.6">ม.6</option>
+                                </select>
+                                <div class="select-arrow-mini"><i class="fas fa-chevron-down"></i></div>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label class="field-label">ชื่อนักเรียน</label>
+                            <div class="select-mini-wrapper">
+                                <select id="att-ol-student" disabled>
+                                    <option value="">-- เลือกช่วงชั้นก่อน --</option>
+                                </select>
+                                <div class="select-arrow-mini"><i class="fas fa-chevron-down"></i></div>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label class="field-label">เดือนเริ่มต้น</label>
+                            <input type="month" id="att-ol-month-start" class="month-input">
+                        </div>
+                        <div class="filter-group">
+                            <label class="field-label">เดือนสิ้นสุด</label>
+                            <input type="month" id="att-ol-month-end" class="month-input">
+                        </div>
+                        <div class="filter-group">
+                            <label class="field-label">วิชา (ไม่บังคับ)</label>
+                            <div class="select-mini-wrapper">
+                                <select id="att-ol-subject">
+                                    <option value="">-- ทุกวิชา --</option>
+                                </select>
+                                <div class="select-arrow-mini"><i class="fas fa-chevron-down"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="search-btn search-btn-online" id="btn-search-att-online" onclick="searchAttendanceOnline()">
+                        <i class="fas fa-search"></i>
+                        <span>ค้นหา</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="form-section" id="section-att-online-results" style="display:none;">
+                <div class="section-header">
+                    <div class="section-icon attendance-online-icon"><i class="fas fa-table"></i></div>
+                    <h2>ผลการค้นหา</h2>
+                    <span class="result-count" id="result-count-online"></span>
+                </div>
+                <div class="section-body">
+                    <div class="results-table-wrapper">
+                        <table class="results-table results-table-online" id="results-table-online">
+                            <thead>
+                                <tr>
+                                    <th>ชื่อครู</th>
+                                    <th>วันที่และเวลา</th>
+                                    <th>จำนวนชั่วโมง</th>
+                                    <th>ชื่อวิชา</th>
+                                    <th>ช่วงชั้น</th>
+                                    <th>ชื่อนักเรียน</th>
+                                </tr>
+                            </thead>
+                            <tbody id="results-tbody-online"></tbody>
+                        </table>
+                    </div>
+                    <div class="no-results" id="no-results-online" style="display:none;">
+                        <i class="fas fa-inbox"></i>
+                        <p>ไม่พบข้อมูลตามเงื่อนไขที่เลือก</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
